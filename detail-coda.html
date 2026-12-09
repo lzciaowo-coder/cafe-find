@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODA coffee 柯爾鴨主題咖啡｜CAFE FIND</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #faf8f4;
+            color: #4b352b;
+            font-family: Arial, "Noto Sans TC", sans-serif;
+        }
+
+/* 頂部導覽列 */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #ffffff;
+    border-bottom: 1px solid #eadfd5;
+}
+
+.logo {
+    color: #4b352b;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.site-header nav {
+    display: flex;
+    gap: 30px;
+}
+
+.site-header nav a {
+    color: #4b352b;
+    text-decoration: none;
+}
+
+/* 主要內容 */
+.detail-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 24px 60px;
+}
+
+/* 麵包屑 */
+.breadcrumb {
+    margin-bottom: 30px;
+    font-size: 14px;
+    color: #81766e;
+}
+
+.breadcrumb a {
+    color: #8a6049;
+    text-decoration: none;
+}
+
+/* 主視覺 */
+.cafe-hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.category-tag {
+    display: inline-block;
+    padding: 7px 14px;
+    background: #f3e9df;
+    color: #8a6049;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.hero-info h1 {
+    font-size: 32px;
+    line-height: 1.5;
+    margin: 18px 0;
+}
+
+.hero-info p {
+    color: #81766e;
+    line-height: 1.8;
+}
+
+.info-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: #8a6049;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+/* 店家資訊 */
+.cafe-info {
+    padding: 30px;
+    background: white;
+    border: 1px solid #eadfd5;
+    border-radius: 12px;
+}
+
+.cafe-info h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.info-item {
+    display: flex;
+    gap: 30px;
+    padding: 16px 0;
+    border-bottom: 1px solid #eadfd5;
+}
+
+.info-item strong {
+    width: 100px;
+    flex-shrink: 0;
+}
+
+/* 手機版 */
+@media (max-width: 700px) {
+    .site-header {
+        padding: 18px 5%;
+    }
+
+    .site-header nav {
+        gap: 12px;
+        font-size: 13px;
+    }
+
+    .cafe-hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .hero-image img {
+        height: 260px;
+    }
+
+    .hero-info h1 {
+        font-size: 26px;
+    }
+
+    .info-item {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+/* 店家介紹 */
+.cafe-description {
+    margin-top: 60px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #eadfd5;
+    border-radius: 12px;
+}
+
+.cafe-description h2,
+.cafe-gallery h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.cafe-description p {
+    color: #81766e;
+    line-height: 2;
+}
+
+/* 特色標籤 */
+.feature-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.feature-tags span {
+    padding: 8px 16px;
+    background: #f3e9df;
+    color: #8a6049;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* 照片展示 */
+.cafe-gallery {
+    margin-top: 60px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.05);
+}
+
+/* 手機版照片排列 */
+@media (max-width: 700px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item img {
+        height: 230px;
+    }
+}
+
+/* 店家位置 */
+.cafe-location {
+    margin-top: 60px;
+}
+
+.cafe-location h2 {
+    margin-bottom: 15px;
+}
+
+.location-address {
+    color: #81766e;
+    margin-bottom: 20px;
+}
+
+.map-container {
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid #eadfd5;
+}
+
+.map-container iframe {
+    display: block;
+}
+
+.map-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: #8a6049;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.map-button:hover {
+    background: #4b352b;
+}
+
+    </style>
+    
+</head>
+
+
+<body>
+
+    <!-- 頂部導覽列 -->
+    <header class="site-header">
+        <a href="index.html" class="logo">CAFE FIND</a>
+
+        <nav>
+            <a href="index.html">首頁</a>
+            <a href="index.html#explore">探索咖啡廳</a>
+        </nav>
+    </header>
+
+    <!-- 咖啡廳主視覺 -->
+    <main class="detail-container">
+
+        <div class="breadcrumb">
+            <a href="index.html">首頁</a>
+            <span> / </span>
+            <a href="index.html#explore">咖啡廳列表</a>
+            <span> / </span>
+            <span>CODA coffee 柯爾鴨主題咖啡</span>
+        </div>
+
+        <section class="cafe-hero">
+
+    <div class="hero-image">
+        <img src="images/coda-main.jpg"
+             alt="CODA coffee 柯爾鴨主題咖啡">
+    </div>
+
+    <div class="hero-info">
+        <span class="category-tag">主題咖啡</span>
+
+        <h1>CODA coffee 柯爾鴨主題咖啡</h1>
+
+        <p>
+            以柯爾鴨為主題的特色咖啡館，
+            結合咖啡與主題式空間特色，
+            為喜歡特色咖啡廳的消費者提供不同的探店選擇。
+        </p>
+
+        <a href="#cafe-info" class="info-button">
+            查看店家資訊
+        </a>
+    </div>
+
+</section>
+
+        <!-- 店家資訊 -->
+        <section class="cafe-info" id="cafe-info">
+
+    <h2>店家資訊</h2>
+
+    <div class="info-item">
+        <strong>店家名稱</strong>
+        <span>CODA coffee 柯爾鴨主題咖啡</span>
+    </div>
+
+    <div class="info-item">
+        <strong>地址</strong>
+        <span>高雄市鹽埕區河西路7-1號</span>
+    </div>
+
+    <div class="info-item">
+        <strong>特色</strong>
+        <span>柯爾鴨主題咖啡館</span>
+    </div>
+
+    <div class="info-item">
+        <strong>訂位資訊</strong>
+        <span>接受訂位</span>
+    </div>
+
+</section>
+        
+<!-- 店家介紹 -->
+<section class="cafe-description">
+
+    <h2>關於 CODA coffee 柯爾鴨主題咖啡</h2>
+
+    <p>
+        CODA coffee 位於高雄市鹽埕區河西路，
+        是一間以柯爾鴨為主題的特色咖啡館。
+        相較於一般以咖啡飲品為主要特色的店家，
+        主題式的經營方向讓這間咖啡館具有不同的辨識度。
+    </p>
+
+    <p>
+        如果你喜歡特色主題空間，或是想探索不同風格的咖啡館，
+        可以將 CODA coffee 列入高雄咖啡廳探索清單。
+    </p>
+
+    <div class="feature-tags">
+        <span>柯爾鴨主題</span>
+        <span>特色咖啡館</span>
+        <span>主題空間</span>
+        <span>寵物友善</span>
+    </div>
+
+</section>
+
+
+<!-- 店家照片 -->
+<section class="cafe-gallery">
+
+    <h2>店家環境與餐點</h2>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+            <img src="images/coda-01.jpg"
+                 alt="CODA coffee 店家環境">
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/coda-02.jpg"
+                 alt="CODA coffee 柯爾鴨主題">
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/coda-03.jpg"
+                 alt="CODA coffee 咖啡與餐點">
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 店家位置 -->
+<section class="cafe-location">
+
+    <h2>店家位置</h2>
+
+    <p class="location-address">
+        高雄市鹽埕區河西路7-1號
+    </p>
+
+    <div class="map-container">
+        <iframe
+            src="https://www.google.com/maps?q=CODA%20coffee%20高雄市鹽埕區河西路7-1號&output=embed"
+            width="100%"
+            height="350"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+
+    <a
+        href="https://www.google.com/maps/search/?api=1&query=高雄市鹽埕區河西路7-1號"
+        target="_blank"
+        class="map-button">
+        在 Google Maps 中查看路線
+    </a>
+
+</section>
+
+    </main>
+
+</body>
+</html>
+
